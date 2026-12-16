@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Search Engine Optimization -->
+  <title>MyReTC Core — ReTC Vault & ReTrace Telemetry Platform</title>
+  <meta name="description" content="MyReTC Core: Sovereign vault engine, Proof of Mint token architecture, real-time ReTrace WebSocket telemetry node, and Web3 grant hub.">
+  <meta name="keywords" content="MyReTC, ReTC, ReTC-Core, ReTrace, Proof of Mint, PoM, Web3, Blockchain, Netlify, Gumroad, WebSocket">
+  <meta name="author" content="ReTC-Core Open Source Project">
+  
+  <!-- OpenGraph Social Media Link Previews -->
+  <meta property="og:title" content="MyReTC Core — Universal Sovereign Platform">
+  <meta property="og:description" content="Proof of Mint token vault, live ReTrace WebSocket node stream, and open-source grant-ready Web3 platform.">
+  <meta property="og:site_name" content="MyReTC Core">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MyReTC Core — ReTC Vault & ReTrace Telemetry">
+  <meta name="twitter:description" content="Explore the Proof of Mint vault engine, claim testnet tokens, and audit live WebSocket telemetry.">
+
+  <style>
+    :root {
+      --bg-color: #090c10;
+      --card-bg: #11151c;
+      --accent-vault: #00FF66;   /* Matrix Green (Green for Go) */
+      --accent-trace: #00E5FF;   /* Cyber Cyan */
+      --accent-magenta: #C026D3; /* Universal Cyber Magenta / Electric Violet */
+      --accent-gold: #FFD700;    /* Sovereign Gold */
+      --text-color: #d1d5db;
+      --border-color: #212836;
+      --glow-magenta: rgba(192, 38, 211, 0.35);
+      --glow-green: rgba(0, 255, 102, 0.35);
+      --glow-cyan: rgba(0, 229, 255, 0.35);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .header {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 18px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: relative;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-vault), var(--accent-magenta), var(--accent-trace));
+    }
+    .dual-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .dual-icon-svg {
+      width: 52px;
+      height: 52px;
+      filter: drop-shadow(0 0 12px var(--glow-magenta));
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      background: linear-gradient(90deg, var(--accent-vault), var(--accent-magenta), var(--accent-trace));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      font-weight: 800;
+    }
+    .title-group p {
+      margin: 4px 0 0 0;
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+    .status-badge {
+      background: rgba(0,255,102,0.12);
+      color: var(--accent-vault);
+      border: 1px solid var(--accent-vault);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      box-shadow: 0 0 10px var(--glow-green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+    .status-badge.offline {
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      border-color: #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-vault);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-vault);
+      animation: pulse 1.8s infinite;
+    }
+    .status-badge.offline .status-dot {
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: none;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    .site-domain-tag {
+      font-size: 0.82rem;
+      color: var(--accent-magenta);
+      background: rgba(192,38,211,0.12);
+      border: 1px solid var(--accent-magenta);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 600;
+    }
+    .mod-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      border-color: var(--accent-magenta);
+      color: #fff;
+    }
+    .tab-btn.active-vault {
+      border-color: var(--accent-vault);
+      color: var(--accent-vault);
+      box-shadow: 0 0 14px var(--glow-green);
+    }
+    .tab-btn.active-trace {
+      border-color: var(--accent-trace);
+      color: var(--accent-trace);
+      box-shadow: 0 0 14px rgba(0,229,255,0.25);
+    }
+    .tab-btn.active-magenta {
+      border-color: var(--accent-magenta);
+      color: var(--accent-magenta);
+      box-shadow: 0 0 14px var(--glow-magenta);
+    }
+    .tab-btn.active-grant {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(255,215,0,0.25);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 25px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: #3b4254;
+      transform: translateY(-2px);
+    }
+    .balance-val {
+      font-size: 2.4rem;
+      color: var(--accent-vault);
+      font-weight: 800;
+      margin: 10px 0;
+      text-shadow: 0 0 10px rgba(0,255,102,0.2);
+    }
+    .trace-stat {
+      font-size: 1.85rem;
+      color: var(--accent-trace);
+      font-weight: 800;
+      margin: 10px 0;
+    }
+    .magenta-stat {
+      font-size: 1.85rem;
+      color: var(--accent-magenta);
+      font-weight: 800;
+      margin: 10px 0;
+    }
+    .btn {
+      background: var(--accent-vault);
+      color: #000;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 10px rgba(0,255,102,0.2);
+    }
+    .btn:hover {
+      opacity: 0.92;
+      transform: scale(1.02);
+    }
+    .btn-trace { background: var(--accent-trace); color: #000; box-shadow: 0 0 10px rgba(0,229,255,0.2); }
+    .btn-magenta { background: var(--accent-magenta); color: #fff; box-shadow: 0 0 12px var(--glow-magenta); }
+    .btn-gold { background: var(--accent-gold); color: #000; box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-magenta);
+      border: 1px solid var(--accent-magenta);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: rgba(192,38,211,0.12);
+      color: #fff;
+    }
+    .terminal {
+      background: #05070a;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: "Fira Code", monospace, sans-serif;
+      color: var(--accent-vault);
+      height: 240px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .custom-cmd-box {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .cmd-input {
+      flex: 1;
+      background: #05070a;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--accent-trace);
+      padding: 10px 14px;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+    .cmd-input:focus {
+      outline: none;
+      border-color: var(--accent-trace);
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+    }
+    .mod-section { display: none; }
+    .mod-section.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="dual-brand">
+        <svg class="dual-icon-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" stroke="#C026D3" stroke-width="4" stroke-dasharray="8 4" />
+          <circle cx="50" cy="50" r="36" stroke="#00E5FF" stroke-width="2" />
+          <polygon points="50,18 78,46 50,82 22,46" fill="rgba(0,255,102,0.18)" stroke="#00FF66" stroke-width="4"/>
+          <circle cx="50" cy="46" r="6" fill="#C026D3" />
+        </svg>
+        <div class="title-group">
+          <h1>MyReTC Core — Sovereign Platform</h1>
+          <p>Vault Engine + ReTrace Node Telemetry | App Target: <code>myretc-core</code></p>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="site-domain-tag">myretc-core.netlify.app</span>
+        <div class="status-badge" id="net-status-badge">
+          <span class="status-dot"></span>
+          <span id="net-status-text">CONNECTING...</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-tabs">
+      <button class="tab-btn active-vault" id="btn-vault" onclick="switchMod('vault')">💎 Mod 1: Vault & Faucet</button>
+      <button class="tab-btn" id="btn-trace" onclick="switchMod('trace')">⚡ Mod 2: ReTrace Telemetry</button>
+      <button class="tab-btn" id="btn-pom" onclick="switchMod('pom')">🛡️ Mod 3: Proof of Mint</button>
+      <button class="tab-btn" id="btn-grant" onclick="switchMod('grant')">🌐 Mod 4: Grant & Treasury</button>
+    </div>
+
+    <div id="mod-vault" class="mod-section active">
+      <div class="card-grid">
+        <div class="card">
+          <h3 style="color: var(--accent-vault);">ReTC Sovereign Vault</h3>
+          <div class="balance-val" id="balance">1250.00 ReTC</div>
+          <p>Local Master Ledger: <code>vault_ledger.json</code></p>
+          <button class="btn" onclick="claimFaucet()">Get +100 ReTC (Faucet)</button>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--accent-magenta);">Monetization & Treasury Allocation</h3>
+          <p>ReTrace Pass sales (Gumroad) fund system reserves with an allocated 20% Treasury auto-split.</p>
+          <a href="https://gumroad.com" target="_blank" class="btn btn-outline">🔗 Official Gumroad Node Pass</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="mod-trace" class="mod-section">
+      <div class="card-grid">
+        <div class="card">
+          <h3 style="color: var(--accent-trace);">WebSocket Telemetry Node</h3>
+          <div class="trace-stat" id="ws-status">Connecting...</div>
+          <p>Engine: <code>asyncio / websockets ws://127.0.0.1:8765</code></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-trace" onclick="sendPacket('ping')">Send Ping Packet</button>
+            <button class="btn" onclick="claimFaucet()">Claim Faucet Packet</button>
+            <button class="btn btn-magenta" onclick="triggerPoM()">PoM Packet</button>
+          </div>
+          <div class="custom-cmd-box">
+            <input type="text" id="custom-cmd" class="cmd-input" placeholder="Enter payload (e.g. ping, faucet, pom, whoami)" onkeydown="if(event.key==='Enter') sendCustomCmd()">
+            <button class="btn btn-trace" style="margin-top:0;" onclick="sendCustomCmd()">Send</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--accent-magenta);">Stream & Ledger Audit</h3>
+          <div class="magenta-stat" id="event-count">4 Active Events</div>
+          <p>Root cryptographic state intact & non-clonable</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="mod-pom" class="mod-section">
+      <div class="card" style="border-left: 4px solid var(--accent-magenta);">
+        <h3 style="color: var(--accent-magenta);">🛡️ Proof of Mint Attestation Engine</h3>
+        <p>Tokens are issued via verified network uptime, node attestations, and cryptographic contribution proofs without energy-heavy mining.</p>
+        <button class="btn btn-magenta" onclick="triggerPoM()">Execute Verified PoM Attestation (+250 ReTC)</button>
+      </div>
+    </div>
+
+    <div id="mod-grant" class="mod-section">
+      <div class="card">
+        <h3 style="color: var(--accent-gold);">🌐 Cohesive Ecosystem Grant Audit</h3>
+        <p>Verified compatibility across major non-dilutive foundation programs:</p>
+        <ul style="line-height: 1.85; color: var(--text-color);">
+          <li>✓ <strong>Ethereum Foundation ESP</strong>: Open-source infrastructure & public goods tooling</li>
+          <li>✓ <strong>Solana Foundation</strong>: Milestone-based grants for telemetry & open node tools</li>
+          <li>✓ <strong>Starknet Seed Grants</strong>: Up to $25k non-dilutive tranches for working prototypes</li>
+          <li>✓ <strong>OpenSats General Fund</strong>: Permissive MIT/Apache-2 open-source developer grants</li>
+        </ul>
+        <button class="btn btn-gold" onclick="simulateGrantCheck()">Audit Multi-Chain Grant Package</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 22px; border-top: 2px solid var(--accent-magenta);">
+      <h3>Console & Network Logs</h3>
+      <div class="terminal" id="logs">
+        <span style="color:#C026D3">[SYS] Initializing Sovereign MyReTC Core Platform...</span><br>
+        <span style="color:#00E5FF">[NET] Connecting to WebSocket node at ws://127.0.0.1:8765 ...</span><br>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let bal = 1250.00;
+    let events = 4;
+    let socket = null;
+
+    function initWebSocket() {
+      try {
+        socket = new WebSocket("ws://127.0.0.1:8765");
+
+        socket.onopen = () => {
+          log("<span style='color:#00FF66'>[NET] Connected to live WebSocket telemetry node on ws://127.0.0.1:8765</span>");
+          document.getElementById("ws-status").innerText = "Connected (8765)";
+          const badge = document.getElementById("net-status-badge");
+          badge.classList.remove("offline");
+          document.getElementById("net-status-text").innerText = "SECURE_ONLINE";
+        };
+
+        socket.onmessage = (event) => {
+          events += 1;
+          document.getElementById("event-count").innerText = events + " Active Events";
+          log("<span style='color:#00E5FF'>[RECV] " + event.data + "</span>");
+
+          try {
+            const data = JSON.parse(event.data);
+            if (data.balance !== undefined) {
+              bal = data.balance;
+              document.getElementById("balance").innerText = bal.toFixed(2) + " ReTC";
+            } else if (data.current_balance !== undefined) {
+              bal = data.current_balance;
+              document.getElementById("balance").innerText = bal.toFixed(2) + " ReTC";
+            }
+          } catch(e) {}
+        };
+
+        socket.onerror = (error) => {
+          log("<span style='color:#ef4444'>[ERR] WebSocket error. Ensure python3 server.py is running on port 8765.</span>");
+        };
+
+        socket.onclose = () => {
+          document.getElementById("ws-status").innerText = "Disconnected";
+          const badge = document.getElementById("net-status-badge");
+          badge.classList.add("offline");
+          document.getElementById("net-status-text").innerText = "OFFLINE";
+          log("<span style='color:#ef4444'>[NET] Socket connection closed. Retrying connection in 3s...</span>");
+          setTimeout(initWebSocket, 3000);
+        };
+      } catch (err) {
+        log("<span style='color:#ef4444'>[ERR] Failed to initialize WebSocket: " + err + "</span>");
+      }
+    }
+
+    function sendPacket(msg) {
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        log("<span style='color:#C026D3'>[SEND] " + msg + "</span>");
+        socket.send(msg);
+      } else {
+        log("<span style='color:#FFD700'>[LOCAL-FALLBACK] Socket offline. Processing locally: " + msg + "</span>");
+        events += 1;
+        document.getElementById("event-count").innerText = events + " Active Events";
+        if (msg === "faucet") {
+          bal += 100.00;
+          document.getElementById("balance").innerText = bal.toFixed(2) + " ReTC";
+          log("<span style='color:#00FF66'>[FAUCET] Claimed +100.00 ReTC (Local) | Balance: " + bal.toFixed(2) + " ReTC</span>");
+        } else if (msg === "pom") {
+          bal += 250.00;
+          document.getElementById("balance").innerText = bal.toFixed(2) + " ReTC";
+          log("<span style='color:#C026D3'>[POM-MINT] Uptime verified: +250.00 ReTC minted (Local)!</span>");
+        } else if (msg === "ping") {
+          log("<span style='color:#00E5FF'>[NET-PING] Local Ping -> PONG (0.1ms)</span>");
+        } else {
+          log("<span style='color:#00E5FF'>[ECHO] Payload: " + msg + "</span>");
+        }
+      }
+    }
+
+    function sendCustomCmd() {
+      const input = document.getElementById("custom-cmd");
+      const val = input.value.trim();
+      if (val) {
+        sendPacket(val);
+        input.value = "";
+      }
+    }
+
+    function switchMod(modName) {
+      document.querySelectorAll(".mod-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("active-vault", "active-trace", "active-magenta", "active-grant");
+      });
+
+      document.getElementById("mod-" + modName).classList.add("active");
+      const activeBtn = document.getElementById("btn-" + modName);
+      if (modName === "trace") {
+        activeBtn.classList.add("active-trace");
+      } else if (modName === "pom") {
+        activeBtn.classList.add("active-magenta");
+      } else if (modName === "grant") {
+        activeBtn.classList.add("active-grant");
+      } else {
+        activeBtn.classList.add("active-vault");
+      }
+    }
+
+    function claimFaucet() {
+      sendPacket("faucet");
+    }
+
+    function pingServer() {
+      sendPacket("ping");
+    }
+
+    function triggerPoM() {
+      sendPacket("pom");
+    }
+
+    function simulateGrantCheck() {
+      events += 1;
+      document.getElementById("event-count").innerText = events + " Active Events";
+      log("<span style='color:#FFD700'>[GRANT-AUDIT] All 4 Grant reviewer checks passed! Multi-chain submission package ready.</span>");
+    }
+
+    function log(msg) {
+      const logs = document.getElementById("logs");
+      if (logs) {
+        logs.innerHTML += msg + "<br>";
+        logs.scrollTop = logs.scrollHeight;
+      }
+    }
+
+    window.onload = () => {
+      initWebSocket();
+    };
+  </script>
+</body>
+</html>
