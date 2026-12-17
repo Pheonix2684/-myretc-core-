@@ -1,0 +1,86 @@
+build-image version: 68138673d9c15dfacf49b185c032f01630de8210 (noble-new-builds)
+buildbot version: 49465e4d6ded047723ca4276184b651ed169e2e5
+Fetching cached dependencies
+Failed to fetch cache, continuing with build
+Fetching build zip file
+Starting to prepare the repo for build
+Custom build command detected. Proceeding with the specified command: 'echo 'MyReTC Core static web build complete!''
+Installing dependencies
+mise by @jdx – installing 1 tool
+mise ⇢ python@3.14.3  7ms · already installed
+mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 9ms
+mise ~/.config/mise/config.toml tools: python@3.14.3
+mise by @jdx – installing 1 tool
+mise ⇢ ruby@3.4.13  3ms · already installed
+mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 4ms
+mise ~/.config/mise/config.toml tools: ruby@3.4.13
+mise by @jdx – installing 1 tool
+mise ⇢ go@1.26.2  3ms · already installed
+mise ████████████████ 1/1 · installed 0 tools · 1 already installed in 4ms
+mise ~/.config/mise/config.toml tools: go@1.26.2
+v24.24.0 is already installed.
+Now using node v24.24.0 (npm v11.21.3)
+Enabling Node.js Corepack
+Successfully installed dependencies
+Detected 0 framework(s)
+Starting build script
+Section completed: initializing
+Starting post processing
+Skipping form detection
+Post processing - header rules
+Post processing - redirect rules
+Post processing done
+Section completed: postprocessing
+​
+Netlify Build                                                 
+────────────────────────────────────────────────────────────────
+​
+❯ Version
+  @netlify/build 37.11.0
+​
+❯ Flags
+  accountId: 6b1e23e23a04f979c6b79be2
+  baseRelDir: true
+  buildId: 6b22511b8aac81dd8c4c8683
+  deployId: 6b22511b8aac81dd8c4c8685
+  serverDistDir: /tmp/server-6b22511b8aac81dd8c4c8685
+​
+❯ Current directory
+  /opt/build/repo
+​
+❯ Config file
+  /opt/build/repo/netlify.toml
+​
+❯ Context
+  production
+​
+build.command from netlify.toml                               
+────────────────────────────────────────────────────────────────
+​
+$ echo 'MyReTC Core static web build complete!'
+MyReTC Core static web build complete!
+​
+(build.command completed in 7ms)
+​
+Deploy site                                                   
+────────────────────────────────────────────────────────────────
+​
+Starting to deploy site from '/'
+Calculating files to upload
+10 new file(s) to upload
+0 new function(s) to upload
+Section completed: deploying
+Site deploy was successfully initiated
+​
+(Deploy site completed in 313ms)
+​
+Netlify Build Complete                                        
+────────────────────────────────────────────────────────────────
+​
+(Netlify Build completed in 436ms)
+Site is live ✨
+Caching artifacts
+Section completed: building
+Uploading cache of size 13.3MB
+Section completed: cleanup
+Finished processing build request in 6.038s
