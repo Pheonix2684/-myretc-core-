@@ -7,21 +7,21 @@
   <link rel="apple-touch-icon" href="tree_of_life_emblem.png">
   
   <!-- SEO & Search Engine Optimization -->
-  <title>MyReTC Core — ReTC Vault & ReTrace Telemetry Platform</title>
-  <meta name="description" content="MyReTC Core: Sovereign vault engine, Proof of Mint token architecture, real-time ReTrace WebSocket telemetry node, and Web3 grant hub.">
+  <title>MyReTC-Core — ReTC Vault & ReTrace Telemetry Platform</title>
+  <meta name="description" content="MyReTC-Core: Sovereign vault engine, Proof of Mint token architecture, real-time ReTrace WebSocket telemetry node, and Web3 grant hub.">
   <meta name="keywords" content="MyReTC, ReTC, ReTC-Core, ReTrace, Proof of Mint, PoM, Web3, Blockchain, Netlify, Gumroad, WebSocket">
   <meta name="author" content="ReTC-Core Open Source Project">
   
   <!-- OpenGraph Social Media Link Previews -->
-  <meta property="og:title" content="MyReTC Core — Universal Sovereign Platform">
+  <meta property="og:title" content="MyReTC-Core — Universal Sovereign Platform">
   <meta property="og:description" content="Proof of Mint token vault, live ReTrace WebSocket node stream, and open-source grant-ready Web3 platform.">
-  <meta property="og:site_name" content="MyReTC Core">
+  <meta property="og:site_name" content="MyReTC-Core">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="MyReTC Core — ReTC Vault & ReTrace Telemetry">
+  <meta name="twitter:title" content="MyReTC-Core — ReTC Vault & ReTrace Telemetry">
   <meta name="twitter:description" content="Explore the Proof of Mint vault engine, claim testnet tokens, and audit live WebSocket telemetry.">
 
   <style>
-    /* ===== MyReTC Core — modern retro-terminal (CRT-inspired) theme =====
+    /* ===== MyReTC-Core — modern retro-terminal (CRT-inspired) theme =====
        Palette: terminal black #060708 / #0b0c10, phosphor green #39ff88 / #22c55e,
        magenta/purple #d946ef / #a855f7, soft yellow #fde047 / #facc15 ([WARN]),
        off-white #f1f5f0, red #ff4d5a ([ERR] only). No blue / cyan. */
@@ -416,7 +416,8 @@
     }
 
     /* ---- Console & Network Logs ---- */
-    .log-card { padding: 0 !important; overflow: hidden; border-top: 1px solid rgba(217, 70, 239, 0.55) !important; }
+    .log-card { padding: 0 !important; overflow: hidden; border: 1px solid rgba(163, 168, 176, 0.16) !important; box-shadow: none; }
+    .log-card:hover { border-color: rgba(163, 168, 176, 0.22) !important; box-shadow: none; transform: none; }
     .log-head {
       display: flex;
       align-items: center;
@@ -429,8 +430,16 @@
     }
     .log-head h3 { margin: 0; font-size: 0.9rem; color: var(--text-color); }
     .log-head h3::before { content: none; }
-    .log-head h3 .p { color: var(--accent-vault); }
-    .log-head h3 .flag { color: var(--accent-magenta); }
+    .log-head h3 { color: #a3a8b0; font-weight: 600; }
+    .log-head h3 .p { color: #8b9490; }
+    .log-head h3 .flag { color: #a3a8b0; }
+    .log-clear {
+      background: none; border: none; padding: 2px 4px;
+      color: #8b919a; font-family: var(--mono); font-size: 0.78rem; cursor: pointer;
+      text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(163, 168, 176, 0.35);
+    }
+    .log-clear:hover { color: #c9cdd3; }
+    .log-clear:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
     .log-legend { display: flex; gap: 8px; flex-wrap: wrap; }
     .tag {
       font-size: 0.74rem;
@@ -444,37 +453,29 @@
     .tag-warn { color: var(--accent-gold); border-color: rgba(253, 224, 71, 0.5); background: rgba(253, 224, 71, 0.06); }
     .tag-err { color: var(--accent-err); border-color: rgba(255, 77, 90, 0.55); background: rgba(255, 77, 90, 0.07); }
     .terminal {
-      background:
-        repeating-linear-gradient(to bottom, rgba(255,255,255,0) 0 3px, rgba(57, 255, 136, 0.018) 3px 4px),
-        #040504;
+      background: #07080a;
       border: none;
       border-radius: 0;
       padding: 14px 16px 6px;
       font-family: var(--mono);
-      color: var(--accent-vault);
+      color: #a3a8b0;
       height: 240px;
       overflow-y: auto;
       font-size: 0.85rem;
       line-height: 1.7;
       scrollbar-width: thin;
-      scrollbar-color: rgba(57, 255, 136, 0.35) transparent;
+      scrollbar-color: rgba(163, 168, 176, 0.3) transparent;
     }
     .terminal::after {
       content: ">_ ";
-      color: var(--accent-vault);
+      color: #6f8f7c;
       font-weight: 700;
     }
     .terminal .cursor-end { display: none; }
-    /* Recolor log lines emitted by the scripts (inline colors) into the palette — JS unchanged */
-    #logs span[style*="#00E5FF"] { color: #d946ef !important; }  /* cyan -> magenta */
-    #logs span[style*="#C026D3"] { color: #e879f9 !important; }  /* SYS / SEND -> bright magenta */
-    #logs span[style*="#FFD700"] { color: #fde047 !important; }  /* LOCAL / fallback -> [WARN] yellow */
-    #logs span[style*="#00FF66"] { color: #39ff88 !important; }  /* success -> [OK] green */
-    #logs span[style*="#ef4444"] { color: #ff4d5a !important; }  /* errors -> [ERR] red */
-    #logs span[style*="#f87171"] { color: #ff4d5a !important; }
-    #logs span[style*="#AB9FF2"] { color: #c084fc !important; }  /* wallet -> purple */
-    #logs span[style*="#F6851B"] { color: #facc15 !important; }  /* wallet -> soft yellow */
-    #logs span[style*="#9ca3af"] { color: #a3b3a8 !important; }
+    /* Calm console: line text stays muted gray; only the bracket tag gets a subtle tint */
+    #logs .ltag { font-weight: 600; color: #7f9a88; }
+    #logs .ltag-warn { color: #b3a55f; }
+    #logs .ltag-err { color: #b87076; }
 
     .custom-cmd-box {
       display: flex;
@@ -659,6 +660,502 @@
       .custom-cmd-box .cmd-input { flex: 1 1 160px; }
       .site-domain-tag { font-size: 0.72rem; word-break: break-all; }
     }
+
+    /* ===== Online Intake (mod5) — mirrors the business-card back ===== */
+    .intake-anchor { display: block; height: 0; scroll-margin-top: 12px; }
+    /* Five module tabs: wrap onto a second row instead of hiding the last tab off-screen */
+    .mod-tabs { flex-wrap: wrap; overflow-x: visible; }
+    .tab-btn.active-intake {
+      border-color: var(--accent-magenta);
+      color: var(--accent-gold);
+      background: rgba(217, 70, 239, 0.08);
+      box-shadow: 0 0 14px rgba(217, 70, 239, 0.22), inset 0 -2px 0 var(--accent-gold);
+    }
+    .tab-btn.active-intake::before { color: var(--accent-gold); }
+    .intake-shell {
+      border: 1px solid rgba(217, 70, 239, 0.55);
+      border-radius: 8px;
+      background:
+        radial-gradient(600px 260px at 50% 0%, rgba(57, 255, 136, 0.06), transparent 70%),
+        #050605;
+      box-shadow: 0 0 0 1px rgba(57, 255, 136, 0.12), 0 0 28px rgba(217, 70, 239, 0.10);
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+    .intake-termbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border: 1px solid rgba(57, 255, 136, 0.22);
+      border-radius: 6px;
+      background: linear-gradient(180deg, #101216, #0b0c10);
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .intake-termbar .cmd { color: var(--accent-vault); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .dcard .intake-termbar .term-dots { display: none; }
+    .intake-termbar .cmd .host { color: var(--accent-vault); }
+    .intake-termbar .cmd .dol { color: var(--text-muted); font-weight: 500; }
+    .intake-termbar .cmd .flag { color: var(--accent-magenta); }
+    .intake-pill {
+      margin-left: auto;
+      flex-shrink: 0;
+      color: var(--accent-purple);
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    .intake-pill .ok { color: var(--accent-vault); }
+    .intake-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .intake-form {
+      border: 1px solid rgba(57, 255, 136, 0.22);
+      border-radius: 6px;
+      background: var(--card-bg);
+      padding: 16px 18px 18px;
+      min-width: 0;
+    }
+    .intake-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin: 2px 0 4px;
+    }
+    .intake-sub .p { color: var(--accent-vault); }
+    .intake-sub .flag { color: var(--accent-magenta); }
+    .intake-headline {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin: 0 0 14px;
+      line-height: 1.2;
+    }
+    .intake-headline .g { color: var(--accent-vault); text-shadow: 0 0 14px rgba(57, 255, 136, 0.35); }
+    .intake-headline .y { color: var(--accent-gold); text-shadow: 0 0 12px rgba(253, 224, 71, 0.3); }
+    .intake-field { margin-bottom: 14px; min-width: 0; }
+    .intake-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-vault);
+      margin-bottom: 6px;
+    }
+    .intake-label .opt { color: var(--text-muted); font-weight: 500; letter-spacing: 0.02em; }
+    .intake-label .req { color: var(--accent-gold); }
+    .intake-input, .intake-select, .intake-textarea {
+      width: 100%;
+      background: #040504;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--accent-vault);
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      caret-color: var(--accent-vault);
+      accent-color: var(--accent-vault);
+    }
+    .intake-input::placeholder, .intake-textarea::placeholder { color: #6f8578; }
+    .intake-input:focus, .intake-select:focus, .intake-textarea:focus {
+      outline: none;
+      border-color: var(--accent-magenta);
+      box-shadow: 0 0 8px rgba(217, 70, 239, 0.3);
+    }
+    .intake-input.invalid { border-color: var(--accent-err); box-shadow: 0 0 8px rgba(255, 77, 90, 0.25); }
+    .intake-select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, #fde047 50%), linear-gradient(135deg, #fde047 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat; padding-right: 34px; cursor: pointer; }
+    .intake-select option { background: #0b0c10; color: #f1f5f0; }
+    .intake-textarea { resize: vertical; min-height: 70px; }
+    .intake-id-row { display: flex; gap: 10px; align-items: stretch; }
+    .intake-id-row .intake-input { flex: 1 1 auto; min-width: 0; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-gold); font-size: 1rem; }
+    .intake-gen {
+      flex: 0 0 auto;
+      margin-top: 0;
+      white-space: nowrap;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+    .intake-hint { font-size: 0.74rem; color: var(--text-muted); margin-top: 5px; }
+    .intake-hint .y { color: var(--accent-gold); }
+
+    /* Passkey — standout writable box echoing the physical card */
+    .intake-passkey-label {
+      display: block;
+      text-align: center;
+      color: var(--accent-magenta);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      font-size: 0.86rem;
+      margin: 4px 0 8px;
+      text-shadow: 0 0 10px var(--glow-magenta);
+    }
+    .intake-passkey-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f4f3ee;
+      border: 3px solid var(--accent-vault);
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 3px;
+      border-radius: 6px;
+      padding: 6px 8px 6px 14px;
+      margin: 3px 4px;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+    }
+    .intake-passkey-box:focus-within { outline-color: var(--accent-magenta); box-shadow: 0 0 22px rgba(217, 70, 239, 0.4); }
+    .intake-passkey-box.invalid { border-color: var(--accent-err); }
+    .intake-passkey-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #0b0c10;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 10px 0;
+      caret-color: #0b0c10;
+    }
+    .intake-passkey-input::placeholder { color: #8a8f8a; font-weight: 500; letter-spacing: 0.02em; }
+    .intake-passkey-input:-webkit-autofill { -webkit-text-fill-color: #0b0c10; -webkit-box-shadow: 0 0 0 1000px #f4f3ee inset; }
+    .intake-input:-webkit-autofill { -webkit-text-fill-color: #fde047; -webkit-box-shadow: 0 0 0 1000px #040504 inset; }
+    .intake-eye {
+      flex: 0 0 auto;
+      background: #0b0c10;
+      color: var(--accent-gold);
+      border: 1px solid rgba(168, 85, 247, 0.7);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .intake-eye:hover { border-color: var(--accent-gold); }
+    .intake-eye:focus-visible { outline: 2px solid var(--accent-magenta); outline-offset: 2px; }
+    .intake-passkey-uses {
+      text-align: center;
+      color: var(--accent-vault);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin: 12px 0 2px;
+    }
+    .intake-passkey-uses .dot { color: var(--accent-magenta); padding: 0 6px; }
+    .intake-two { display: grid; grid-template-columns: 1fr; gap: 0; }
+    .intake-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .intake-pillcheck { position: relative; display: inline-flex; }
+    .intake-pillcheck input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .intake-pillcheck span {
+      display: inline-block;
+      border: 1px solid rgba(57, 255, 136, 0.3);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #040504;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .intake-pillcheck span::before { content: "[ ] "; color: #6f8578; }
+    .intake-pillcheck input:checked + span {
+      border-color: var(--accent-magenta);
+      color: #f5d0fe;
+      background: rgba(217, 70, 239, 0.12);
+      box-shadow: 0 0 10px rgba(217, 70, 239, 0.2);
+    }
+    .intake-pillcheck input:checked + span::before { content: "[x] "; color: var(--accent-magenta); }
+    .intake-pillcheck input:focus-visible + span { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+    .intake-submit { width: 100%; margin-top: 6px; padding: 12px 18px; font-size: 0.95rem; letter-spacing: 0.04em; }
+    .intake-submit::before { content: none; }
+    .intake-msg { min-height: 1.3em; margin-top: 8px; font-size: 0.8rem; color: var(--text-muted); }
+    .intake-msg.err { color: #ff8a93; }
+    .intake-msg.ok { color: var(--accent-vault); }
+
+    /* Digital RETC Card */
+    .dcard {
+      border: 1px solid rgba(57, 255, 136, 0.45);
+      border-radius: 8px;
+      background: #040504;
+      padding: 10px;
+      min-width: 0;
+      box-shadow: 0 0 20px rgba(57, 255, 136, 0.08);
+    }
+    .dcard-inner {
+      border: 1px solid rgba(217, 70, 239, 0.35);
+      border-radius: 6px;
+      padding: 12px 14px 14px;
+      background:
+        repeating-linear-gradient(to bottom, rgba(255,255,255,0) 0 3px, rgba(57, 255, 136, 0.015) 3px 4px),
+        #050605;
+    }
+    .dcard .intake-termbar { margin-bottom: 12px; padding: 7px 10px; font-size: 0.76rem; }
+    .dcard-kicker { text-align: center; color: var(--text-muted); font-size: 0.76rem; margin: 0 0 4px; }
+    .dcard-kicker .p { color: var(--accent-vault); }
+    .dcard-id { text-align: center; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.06em; margin: 0 0 10px; line-height: 1.25; word-break: break-all; }
+    .dcard-id .g { color: var(--accent-vault); text-shadow: 0 0 12px rgba(57, 255, 136, 0.35); }
+    .dcard-id .y { color: var(--accent-gold); text-shadow: 0 0 12px rgba(253, 224, 71, 0.3); }
+    .dcard-empty { color: var(--text-muted); font-size: 0.84rem; text-align: center; padding: 18px 6px 10px; }
+    .dcard-empty .y { color: var(--accent-gold); }
+    .dcard-rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: 0.8rem; border-top: 1px dashed rgba(57, 255, 136, 0.25); padding-top: 10px; }
+    .dcard-rows dt { color: var(--accent-magenta); font-weight: 700; letter-spacing: 0.05em; white-space: nowrap; }
+    .dcard-rows dd { margin: 0; color: var(--text-color); word-break: break-word; }
+    .dcard-rows dd.fp { color: var(--accent-gold); font-weight: 700; }
+    .dcard-rows dd.tr { color: var(--accent-vault); font-weight: 700; }
+    .dcard-foot { text-align: center; color: var(--text-muted); font-size: 0.74rem; margin: 12px 0 0; border-top: 1px solid rgba(57, 255, 136, 0.18); padding-top: 8px; }
+    .dcard-foot .y { color: var(--accent-gold); }
+    .dcard-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .dcard-actions .btn { margin-top: 0; padding: 8px 12px; font-size: 0.78rem; flex: 1 1 auto; text-align: center; }
+    .dcard-actions .btn-gold::before { content: "$ "; }
+    .dcard-mailnote { font-size: 0.72rem; color: var(--text-muted); margin: 8px 0 0; }
+    .intake-privacy { font-size: 0.76rem; color: var(--text-muted); margin: 14px 2px 2px; }
+    .intake-privacy::before { content: "[OK] "; color: var(--accent-vault); font-weight: 700; }
+
+    /* Registry */
+    .intake-registry { margin-bottom: 4px; }
+    .intake-reg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .intake-mini {
+      background: transparent;
+      border: 1px solid rgba(57, 255, 136, 0.35);
+      color: var(--text-color);
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--mono);
+    }
+    .intake-mini:hover { border-color: var(--accent-vault); color: var(--accent-vault); }
+    .intake-mini.danger:hover { border-color: var(--accent-err); color: var(--accent-err); }
+    .intake-mini:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+    .intake-reg-list { background: #040504; padding: 6px 0; max-height: 360px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(57, 255, 136, 0.35) transparent; }
+    .intake-reg-empty { color: var(--text-muted); font-size: 0.82rem; padding: 12px 16px; }
+    .intake-reg-item { border-bottom: 1px dashed rgba(57, 255, 136, 0.16); padding: 10px 16px; font-size: 0.8rem; }
+    .intake-reg-item:last-child { border-bottom: none; }
+    .intake-reg-top { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+    .intake-reg-top .rid { color: var(--accent-gold); font-weight: 800; letter-spacing: 0.05em; }
+    .intake-reg-top .rtr { color: var(--accent-vault); font-weight: 700; }
+    .intake-reg-top .rfp { color: var(--text-muted); }
+    .intake-reg-meta { color: var(--text-muted); margin-top: 2px; word-break: break-word; }
+    .intake-reg-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .intake-reg-receipt { display: none; white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; padding: 10px 12px; border: 1px solid rgba(217, 70, 239, 0.35); border-radius: 4px; background: #0b0c10; color: var(--accent-vault); font-family: var(--mono); font-size: 0.76rem; }
+    .intake-reg-receipt.open { display: block; }
+    .intake-reg-status { padding: 6px 16px; font-size: 0.76rem; color: var(--accent-vault); min-height: 1.2em; background: #040504; border-top: 1px solid rgba(57, 255, 136, 0.16); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(57, 255, 136, 0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::selection { background: rgba(217, 70, 239, 0.45); color: #fff; }
+
+    @media (max-width: 860px) {
+      .intake-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .intake-shell { padding: 8px; }
+      .intake-form { padding: 14px 12px; }
+      .intake-headline { font-size: 1.3rem; }
+      .intake-two { grid-template-columns: 1fr; }
+      .intake-id-row { flex-wrap: wrap; }
+      .intake-id-row .intake-input { flex: 1 1 100%; }
+      .intake-gen { flex: 1 1 100%; }
+      .intake-termbar { gap: 8px; padding: 7px 10px; font-size: 0.74rem; }
+      .intake-shell > .intake-termbar .term-dots { display: none; }
+      .intake-shell > .intake-termbar .cmd .cursor { display: none; }
+      .intake-shell > .intake-termbar { font-size: 0.72rem; flex-wrap: wrap; row-gap: 4px; }
+      .intake-shell > .intake-termbar .cmd { overflow: visible; white-space: normal; }
+      .intake-shell > .intake-termbar .intake-pill { margin-left: auto; }
+      .mod-tabs { gap: 8px; }
+      .tab-btn { padding: 8px 10px; font-size: 0.78rem; }
+      .intake-pill { font-size: 0.72rem; }
+      .dcard-id { font-size: 1.2rem; }
+      .dcard-rows { grid-template-columns: 1fr; gap: 1px 0; }
+      .dcard-rows dd { margin-bottom: 6px; }
+      .intake-passkey-uses { font-size: 0.7rem; letter-spacing: 0.04em; }
+      .intake-passkey-uses .dot { padding: 0 3px; }
+    }
+
+    /* ===== Simplified intake: code + passkey only ===== */
+    .intake-minimal { max-width: 640px; margin-left: auto !important; margin-right: auto !important; }
+    .intake-form-min { border: none; background: transparent; padding: 6px 10px 4px; }
+    .intake-label-center { text-align: center; }
+    .intake-code-input { text-align: center; font-size: 1.25rem !important; letter-spacing: 0.12em !important; }
+    .intake-msg-center, .intake-privacy-center { text-align: center; }
+    .intake-form-min .intake-submit { display: block; width: 70%; margin: 10px auto 0; }
+    .dcard-min { margin: 18px 6px 0; }
+    .dcard-min .dcard-actions .btn::before { content: none; }
+    .dcard-min .dcard-actions .btn { flex: 1 1 140px; }
+    .intake-registry-min { max-width: 640px; margin-left: auto !important; margin-right: auto !important; }
+    @media (max-width: 640px) {
+      .intake-form-min { padding: 4px 2px; }
+      .intake-form-min .intake-submit { width: 100%; }
+      .intake-code-input { font-size: 1.1rem !important; }
+    }
+
+    /* ===== Calm intake: one centered card, plain layout, bold headings ===== */
+    .calm-card {
+      max-width: 500px;
+      margin: 6px auto 8px;
+      padding: 34px 34px 24px;
+      background: var(--card-bg);
+      border: 1px solid rgba(57, 255, 136, 0.28);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .calm-title {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--text-color);
+    }
+    .calm-prompt { color: var(--accent-vault); margin-right: 6px; font-weight: 800; }
+    .calm-lead { margin: 0 0 26px; font-size: 0.98rem; line-height: 1.55; color: var(--text-muted); }
+    .calm-field { margin-bottom: 22px; }
+    .calm-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .calm-label {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-color);
+      margin-bottom: 8px;
+      letter-spacing: 0.005em;
+    }
+    .calm-label-row .calm-label { margin-bottom: 0; }
+    .calm-link {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent-magenta);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(217, 70, 239, 0.45);
+    }
+    .calm-link:hover { color: #f0abfc; text-decoration-color: currentColor; }
+    .calm-link:focus-visible, .calm-eye:focus-visible, .calm-saved-toggle:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; border-radius: 3px; }
+    .calm-input {
+      width: 100%;
+      background: #060708;
+      border: 1px solid rgba(163, 179, 168, 0.32);
+      border-radius: 6px;
+      color: var(--text-color);
+      padding: 13px 14px;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      caret-color: var(--accent-vault);
+    }
+    .calm-input::placeholder { color: #6f8578; }
+    .calm-input:focus { outline: none; border-color: var(--accent-vault); box-shadow: 0 0 0 3px rgba(57, 255, 136, 0.14); }
+    .calm-input.invalid, .calm-pass.invalid { border-color: var(--accent-err); }
+    .calm-code { color: var(--accent-gold); font-weight: 700; letter-spacing: 0.08em; }
+    .calm-input:-webkit-autofill { -webkit-text-fill-color: #f1f5f0; -webkit-box-shadow: 0 0 0 1000px #060708 inset; }
+    .calm-pass {
+      display: flex;
+      align-items: center;
+      background: #060708;
+      border: 1px solid rgba(163, 179, 168, 0.32);
+      border-radius: 6px;
+    }
+    .calm-pass:focus-within { border-color: var(--accent-vault); box-shadow: 0 0 0 3px rgba(57, 255, 136, 0.14); }
+    .calm-pass-input { border: none; background: transparent; }
+    .calm-pass-input:focus { box-shadow: none; }
+    .calm-eye {
+      flex: 0 0 auto;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .calm-eye:hover { color: var(--text-color); }
+    .calm-help { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--text-muted); }
+    .calm-btn {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      background: var(--accent-vault);
+      color: #03140a;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .calm-btn:hover { filter: brightness(1.08); }
+    .calm-btn:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
+    .calm-btn:disabled { opacity: 0.6; cursor: wait; }
+    .calm-msg { min-height: 1.2em; margin-top: 12px; font-size: 0.86rem; text-align: center; color: var(--text-muted); }
+    .calm-msg.err { color: #ff8a93; }
+    .calm-msg.ok { color: var(--accent-vault); }
+
+    .calm-done { animation: calmIn 0.25s ease; }
+    @keyframes calmIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .calm-done { animation: none; } }
+    .calm-done-title { color: var(--accent-vault); margin-bottom: 22px; }
+    .calm-check { margin-right: 6px; }
+    .calm-summary { display: grid; grid-template-columns: auto 1fr; gap: 14px 20px; margin: 0 0 26px; align-items: baseline; }
+    .calm-summary dt { font-size: 1.1rem; font-weight: 800; color: var(--text-color); }
+    .calm-summary dd { margin: 0; font-size: 1.05rem; color: var(--text-color); text-align: right; word-break: break-word; }
+    .calm-summary dd.calm-code-val { color: var(--accent-gold); font-weight: 800; letter-spacing: 0.06em; }
+    .calm-summary dd.calm-trace-val { color: var(--accent-vault); font-weight: 700; }
+    .calm-actions { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 18px; border-top: 1px solid rgba(163, 179, 168, 0.16); }
+    .calm-sep { color: #6f8578; }
+    .calm-saved { margin-top: 22px; text-align: center; }
+    .calm-saved-toggle {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .calm-saved-toggle::after { content: " ▾"; }
+    .calm-saved-toggle[aria-expanded="true"]::after { content: " ▴"; }
+    .calm-saved-toggle:hover { color: var(--text-color); }
+    .calm-saved-list { margin-top: 10px; text-align: left; border-top: 1px solid rgba(163, 179, 168, 0.14); }
+    .calm-saved-item { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 2px; border-bottom: 1px solid rgba(163, 179, 168, 0.10); font-size: 0.86rem; }
+    .calm-saved-item .sid { color: var(--accent-gold); font-weight: 700; letter-spacing: 0.05em; }
+    .calm-saved-item .sdate { color: var(--text-muted); font-size: 0.78rem; }
+    .calm-saved-item button { background: none; border: none; color: var(--accent-magenta); font-family: var(--mono); font-size: 0.78rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+    @media (max-width: 520px) {
+      .calm-card { padding: 26px 20px 20px; margin-top: 2px; }
+      .calm-title { font-size: 1.7rem; }
+      .calm-label { font-size: 1.08rem; }
+      .calm-summary { grid-template-columns: 1fr; gap: 2px 0; }
+      .calm-summary dd { text-align: left; margin-bottom: 10px; }
+    }
+    /* ===== Launch promo callout ===== */
+    .calm-promo { margin: 0 0 14px; }
+    .calm-promo-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #1a1500;
+      background: var(--accent-gold);
+      border-radius: 999px;
+      padding: 5px 14px;
+    }
+    .calm-promo-line { margin: 10px 0 0; font-size: 0.95rem; font-weight: 700; line-height: 1.5; color: var(--text-color); }
+    @media (max-width: 520px) { .calm-promo-badge { font-size: 0.74rem; letter-spacing: 0.08em; } .calm-promo-line { font-size: 0.9rem; } }
   </style>
 </head>
 <body>
@@ -670,10 +1167,10 @@
     </div>
     <div class="header">
       <div class="dual-brand">
-        <img class="brand-emblem" src="tree_of_life_emblem.png" alt="MyReTC Core Tree of Life emblem" width="156" height="156">
+        <img class="brand-emblem" src="tree_of_life_emblem.png" alt="MyReTC-Core Tree of Life emblem" width="156" height="156">
         <div class="title-group">
           <div class="cmd-line"><span class="p">$</span> retc <span class="flag">--status</span> <span class="p">&gt;_</span></div>
-          <h1>MyReTC Core <span class="hl">—</span> Sovereign Platform</h1>
+          <h1>MyReTC-Core <span class="hl">—</span> Sovereign Platform</h1>
           <p>Vault Engine + ReTrace Node Telemetry | App Target: <code>myretc-core</code></p>
         </div>
       </div>
@@ -691,6 +1188,7 @@
       <button class="tab-btn" id="btn-trace" onclick="switchMod('trace')">mod2 · trace --live</button>
       <button class="tab-btn" id="btn-pom" onclick="switchMod('pom')">mod3 · pom --attest</button>
       <button class="tab-btn" id="btn-grant" onclick="switchMod('grant')">mod4 · grant --audit</button>
+      <button class="tab-btn" id="btn-intake" onclick="switchMod('intake')">mod5 · intake --register</button>
     </div>
 
     <section class="wallet-bar" id="wallet-bar" aria-label="Wallet Connect">
@@ -792,14 +1290,70 @@
       </div>
     </div>
 
-    <div class="card log-card" style="margin-top: 22px; border-top: 2px solid var(--accent-magenta);">
+    <div id="mod-intake" class="mod-section" aria-label="Online Intake">
+      <span id="intake" class="intake-anchor" aria-hidden="true"></span>
+      <div class="calm-card">
+        <div class="calm-promo">
+          <span class="calm-promo-badge">LAUNCH PROMO · EARLY ACCESS</span>
+        </div>
+        <div id="intake-form-view">
+          <h2 class="calm-title"><span class="calm-prompt" aria-hidden="true">&gt;_</span> Claim Your RETC Access</h2>
+          <p class="calm-lead">Takes 10 seconds. Early feedback volunteers unlock free upgrades &amp; personalization.</p>
+
+          <form id="intake-form" novalidate autocomplete="off">
+            <div class="calm-field">
+              <div class="calm-label-row">
+                <label class="calm-label" for="intake-card-id">Card ID</label>
+                <button type="button" class="calm-link" id="intake-gen-btn">No card? Get one</button>
+              </div>
+              <input class="calm-input calm-code" type="text" id="intake-card-id" name="cardId" placeholder="RETC-0001" maxlength="24" spellcheck="false" autocapitalize="characters">
+            </div>
+
+            <div class="calm-field">
+              <label class="calm-label" for="intake-passkey">Passkey</label>
+              <div class="calm-pass" id="intake-passkey-box">
+                <input class="calm-input calm-pass-input" type="password" id="intake-passkey" name="passkey" placeholder="Your passkey" maxlength="128" spellcheck="false" autocomplete="new-password">
+                <button type="button" class="calm-eye" id="intake-eye-btn" aria-pressed="false" aria-controls="intake-passkey">Show</button>
+              </div>
+              <p class="calm-help">Use the same passkey you wrote on your card. It stays private on your device.</p>
+            </div>
+
+            <button type="submit" class="calm-btn" id="intake-submit-btn">Unlock Access</button>
+            <div class="calm-msg" id="intake-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div id="intake-done" class="calm-done" hidden aria-live="polite">
+          <h2 class="calm-title calm-done-title"><span class="calm-check" aria-hidden="true">✓</span> You're registered</h2>
+          <dl class="calm-summary">
+            <dt>Card ID</dt><dd class="calm-code-val" id="intake-done-card"></dd>
+            <dt>Passkey</dt><dd id="intake-done-pass">Locked on this device</dd>
+            <dt>Trace ID</dt><dd class="calm-trace-val" id="intake-done-trace"></dd>
+          </dl>
+          <div class="calm-actions">
+            <button type="button" class="calm-link" id="intake-copy-btn">Copy Info</button>
+            <span class="calm-sep" aria-hidden="true">·</span>
+            <button type="button" class="calm-link" id="intake-backup-btn">Backup JSON</button>
+            <span class="calm-sep" aria-hidden="true">·</span>
+            <button type="button" class="calm-link" id="intake-again-btn">Register Another</button>
+          </div>
+        </div>
+
+        <div class="calm-saved" id="intake-saved-wrap" hidden>
+          <button type="button" class="calm-saved-toggle" id="intake-saved-toggle" aria-expanded="false" aria-controls="intake-reg-list">Saved cards (0)</button>
+          <div class="calm-saved-list" id="intake-reg-list" hidden></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card log-card" style="margin-top: 22px;">
       <div class="log-head">
         <h3><span class="p">$</span> retc <span class="flag">--logs</span> <span style="color: var(--text-muted); font-weight: 500;">· Console &amp; Network Logs</span></h3>
-        <div class="log-legend" aria-label="Log status legend"><span class="tag tag-ok">[OK]</span><span class="tag tag-warn">[WARN]</span><span class="tag tag-err">[ERR]</span></div>
+        <button type="button" class="log-clear" id="logs-clear-btn" onclick="clearLogs()">Clear</button>
       </div>
       <div class="terminal" id="logs">
-        <span style="color:#C026D3">[SYS] Initializing Sovereign MyReTC Core Platform...</span><br>
-        <span style="color:#00E5FF">[NET] Starting MyReTC Core...</span><br>
+        <span style="color:#C026D3">[SYS] Initializing Sovereign MyReTC-Core Platform...</span><br>
+        <span style="color:#00E5FF">[NET] Starting MyReTC-Core...</span><br>
       </div>
     </div>
     <div class="term-footer"><span><span class="p">retc@sovereign</span>:~$ session active<span class="cursor" aria-hidden="true"></span></span><span>[OK] Apache-2.0 · offline-first · read-only wallet connect</span></div>
@@ -809,6 +1363,7 @@
     let bal = 1250.00;
     let events = 4;
     let socket = null;
+    let socketOpened = false;
 
     function isStaticHost() {
       // Netlify (and any public https host) cannot reach the visitor's local Python node,
@@ -823,7 +1378,7 @@
       const badge = document.getElementById("net-status-badge");
       badge.classList.remove("offline");
       document.getElementById("net-status-text").innerText = "LOCAL_MODE";
-      log("<span style='color:#FFD700'>[LOCAL] " + reason + " Faucet, ping, and Proof of Mint run in this browser only.</span>");
+      log("[LOCAL] Offline-first browser mode active");
     }
 
     function initWebSocket() {
@@ -832,9 +1387,11 @@
         return;
       }
       try {
+        socketOpened = false;
         socket = new WebSocket("ws://127.0.0.1:8765");
 
         socket.onopen = () => {
+          socketOpened = true;
           log("<span style='color:#00FF66'>[NET] Connected to live WebSocket telemetry node on ws://127.0.0.1:8765</span>");
           document.getElementById("ws-status").innerText = "Connected (8765)";
           const badge = document.getElementById("net-status-badge");
@@ -859,20 +1416,23 @@
           } catch(e) {}
         };
 
-        socket.onerror = (error) => {
-          log("<span style='color:#ef4444'>[ERR] WebSocket error. Ensure python3 server.py is running on port 8765.</span>");
-        };
+        socket.onerror = () => { /* handled quietly in onclose */ };
 
         socket.onclose = () => {
+          if (!socketOpened) {
+            // No local telemetry node (normal in standalone browser mode): settle into offline-first mode quietly.
+            enterLocalMode("");
+            return;
+          }
           document.getElementById("ws-status").innerText = "Disconnected";
           const badge = document.getElementById("net-status-badge");
           badge.classList.add("offline");
           document.getElementById("net-status-text").innerText = "OFFLINE";
-          log("<span style='color:#ef4444'>[NET] Socket connection closed. Retrying connection in 3s...</span>");
+          log("[WARN] Telemetry node disconnected. Retrying connection in 3s...");
           setTimeout(initWebSocket, 3000);
         };
       } catch (err) {
-        log("<span style='color:#ef4444'>[ERR] Failed to initialize WebSocket: " + err + "</span>");
+        enterLocalMode("");
       }
     }
 
@@ -909,10 +1469,11 @@
       }
     }
 
-    function switchMod(modName) {
+    function switchMod(modName, fromHash) {
+      if (!document.getElementById("mod-" + modName)) modName = "vault";
       document.querySelectorAll(".mod-section").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.classList.remove("active-vault", "active-trace", "active-magenta", "active-grant");
+        btn.classList.remove("active-vault", "active-trace", "active-magenta", "active-grant", "active-intake");
       });
 
       document.getElementById("mod-" + modName).classList.add("active");
@@ -923,8 +1484,20 @@
         activeBtn.classList.add("active-magenta");
       } else if (modName === "grant") {
         activeBtn.classList.add("active-grant");
+      } else if (modName === "intake") {
+        activeBtn.classList.add("active-intake");
       } else {
         activeBtn.classList.add("active-vault");
+      }
+      // Keep the URL hash in sync so tabs are linkable (#intake opens Online Intake directly).
+      if (!fromHash) {
+        try {
+          if (modName === "intake") {
+            if (location.hash !== "#intake") history.replaceState(null, "", location.pathname + location.search + "#intake");
+          } else if (location.hash) {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        } catch (e) {}
       }
     }
 
@@ -946,12 +1519,36 @@
       log("<span style='color:#FFD700'>[GRANT-AUDIT] All 4 Grant reviewer checks passed! Multi-chain submission package ready.</span>");
     }
 
+    function calmLogLine(msg) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = String(msg);
+      const text = tmp.textContent || "";
+      const m = text.match(/^(\[[A-Z0-9_-]+\])([\s\S]*)$/);
+      if (!m) return escapeHtml(text);
+      let cls = "ltag";
+      if (m[1] === "[ERR]") cls += " ltag-err";
+      else if (m[1] === "[WARN]" || m[1] === "[LOCAL-FALLBACK]") cls += " ltag-warn";
+      return '<span class="' + cls + '">' + escapeHtml(m[1]) + "</span>" + escapeHtml(m[2]);
+    }
+
     function log(msg) {
       const logs = document.getElementById("logs");
       if (logs) {
-        logs.innerHTML += msg + "<br>";
+        logs.innerHTML += calmLogLine(msg) + "<br>";
         logs.scrollTop = logs.scrollHeight;
       }
+    }
+
+    function calmInitialLogs() {
+      const logs = document.getElementById("logs");
+      if (!logs) return;
+      const lines = Array.from(logs.querySelectorAll("span")).map(sp => calmLogLine(sp.outerHTML));
+      if (lines.length) logs.innerHTML = lines.join("<br>") + "<br>";
+    }
+
+    function clearLogs() {
+      const logs = document.getElementById("logs");
+      if (logs) logs.innerHTML = "";
     }
 
 
@@ -1202,9 +1799,341 @@
       log("<span style='color:#9ca3af'>[WALLET] Phantom " + (p ? "detected" : "not detected") + " · MetaMask/EVM " + (getEvmProvider() ? "detected" : "not detected") + "</span>");
     }
 
+
+    // ===================== Online Intake (mod5) =====================
+    // Local-first intake: Card ID + Passkey are fingerprinted with SHA-256 in this browser.
+    // The raw passkey is never written to localStorage, receipts, downloads, or email.
+    const INTAKE_KEY = "retc_intake_registry";
+    const INTAKE_SEQ_KEY = "retc_intake_web_seq";
+    let intakeCurrent = null;
+
+    function intakeLoad() {
+      try {
+        const raw = localStorage.getItem(INTAKE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function intakeSave(arr) {
+      try { localStorage.setItem(INTAKE_KEY, JSON.stringify(arr)); return true; }
+      catch (e) { return false; }
+    }
+
+    // ---- Card ID normalization ----
+    function normalizeCardId(raw) {
+      let s = String(raw || "").toUpperCase().replace(/[\s_]+/g, "").replace(/[–—]/g, "-");
+      if (!s) return "";
+      if (/^\d+$/.test(s)) s = "RETC-" + s;                       // "1" -> RETC-1
+      s = s.replace(/^RETC(?=[A-Z0-9])/, "RETC-");                  // RETC0001 -> RETC-0001
+      s = s.replace(/^RETC-WEB(?=[A-Z0-9])/, "RETC-WEB-");          // RETC-WEB0007 -> RETC-WEB-0007
+      s = s.replace(/^WEB-?(?=[A-Z0-9])/, "RETC-WEB-");             // WEB-7 -> RETC-WEB-7
+      let m = s.match(/^RETC-(\d+)$/);
+      if (m) s = "RETC-" + m[1].padStart(4, "0");
+      m = s.match(/^RETC-WEB-(\d+)$/);
+      if (m) s = "RETC-WEB-" + m[1].padStart(4, "0");
+      return s;
+    }
+    function isValidCardId(s) {
+      return /^RETC-\d{4,8}$/.test(s) || /^RETC-WEB-[A-Z0-9]{4,12}$/.test(s);
+    }
+
+    function intakeGenerateOnlineId() {
+      let seq = 0;
+      try { seq = parseInt(localStorage.getItem(INTAKE_SEQ_KEY) || "0", 10) || 0; } catch (e) {}
+      const used = new Set(intakeLoad().map(r => r.cardId));
+      let id;
+      do { seq += 1; id = "RETC-WEB-" + String(seq).padStart(4, "0"); } while (used.has(id));
+      try { localStorage.setItem(INTAKE_SEQ_KEY, String(seq)); } catch (e) {}
+      const input = document.getElementById("intake-card-id");
+      input.value = id;
+      input.classList.remove("invalid");
+      intakeMsg("Your new code is " + id + ". Now choose a passkey.", "ok");
+      log("<span style='color:#C026D3'>[INTAKE] Generated online Card ID " + id + "</span>");
+      document.getElementById("intake-passkey").focus();
+    }
+
+    // ---- SHA-256 (crypto.subtle, with pure-JS fallback for file:// or old browsers) ----
+    function sha256Fallback(str) {
+      const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+      const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const bytes = Array.from(new TextEncoder().encode(str));
+      const bitLen = bytes.length * 8;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      const hi = Math.floor(bitLen / 0x100000000), lo = bitLen >>> 0;
+      bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      const W = new Array(64);
+      for (let i = 0; i < bytes.length; i += 64) {
+        for (let t = 0; t < 16; t++) W[t] = ((bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|bytes[i+t*4+3]) >>> 0;
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(W[t-15],7) ^ rotr(W[t-15],18) ^ (W[t-15] >>> 3);
+          const s1 = rotr(W[t-2],17) ^ rotr(W[t-2],19) ^ (W[t-2] >>> 10);
+          W[t] = (W[t-16] + s0 + W[t-7] + s1) >>> 0;
+        }
+        let [a,b,c,d,e,f,g,h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(e,6) ^ rotr(e,11) ^ rotr(e,25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+          const S0 = rotr(a,2) ^ rotr(a,13) ^ rotr(a,22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        H[0]=(H[0]+a)>>>0; H[1]=(H[1]+b)>>>0; H[2]=(H[2]+c)>>>0; H[3]=(H[3]+d)>>>0;
+        H[4]=(H[4]+e)>>>0; H[5]=(H[5]+f)>>>0; H[6]=(H[6]+g)>>>0; H[7]=(H[7]+h)>>>0;
+      }
+      return H.map(x => x.toString(16).padStart(8, "0")).join("");
+    }
+
+    async function intakeSha256(str) {
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+        try {
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch (e) { /* fall through to pure JS */ }
+      }
+      return sha256Fallback(str);
+    }
+
+    function intakeShortFp(hex) {
+      return "sha256:" + hex.slice(0, 4) + "..." + hex.slice(-4);
+    }
+
+    // ---- Helpers ----
+    function intakeMsg(text, kind) {
+      const el = document.getElementById("intake-msg");
+      if (!el) return;
+      el.textContent = text || "";
+      el.classList.remove("err", "ok");
+      if (kind) el.classList.add(kind);
+    }
+    function intakeFormatTime(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+    function intakeInfoText(r) {
+      return [
+        "MyReTC Intake",
+        "Card ID: " + r.cardId,
+        "Passkey: locked on this device",
+        "Trace ID: " + r.traceId,
+        "Registered: " + r.timestamp
+      ].join("\n");
+    }
+
+    async function intakeCopyText(text) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; }
+      } catch (e) {}
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+      return ok;
+    }
+
+    function intakeDownloadJson(r) {
+      const payload = {
+        platform: "MyReTC-Core",
+        type: "intake-backup",
+        cardId: r.cardId,
+        passkeyFingerprint: "sha256:" + r.fingerprint,
+        traceId: r.traceId,
+        timestamp: r.timestamp
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "retc-intake-" + r.cardId + ".json";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 200);
+    }
+
+    function intakeFlash(btn, text, back) {
+      btn.textContent = text;
+      setTimeout(() => { btn.textContent = back; }, 1800);
+    }
+
+    // ---- Confirmation state (inside the same card) ----
+    function intakeShowDone(r) {
+      intakeCurrent = r;
+      document.getElementById("intake-done-card").textContent = r.cardId;
+      document.getElementById("intake-done-trace").textContent = r.traceId;
+      document.getElementById("intake-form-view").hidden = true;
+      document.getElementById("intake-done").hidden = false;
+    }
+    function intakeShowForm() {
+      document.getElementById("intake-done").hidden = true;
+      document.getElementById("intake-form-view").hidden = false;
+      intakeMsg("");
+      const idEl = document.getElementById("intake-card-id");
+      idEl.value = "";
+      document.getElementById("intake-passkey").value = "";
+      idEl.focus();
+    }
+
+    // ---- Saved cards (collapsed by default) ----
+    function renderIntakeRegistry() {
+      const wrap = document.getElementById("intake-saved-wrap");
+      const list = document.getElementById("intake-reg-list");
+      const toggle = document.getElementById("intake-saved-toggle");
+      const recs = intakeLoad();
+      if (!recs.length) {
+        wrap.hidden = true;
+        list.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        list.innerHTML = "";
+        return;
+      }
+      wrap.hidden = false;
+      toggle.textContent = "Saved cards (" + recs.length + ")";
+      list.innerHTML = recs.map((r, i) =>
+        '<div class="calm-saved-item" data-idx="' + i + '">' +
+          '<span class="sid">' + escapeHtml(r.cardId) + '</span>' +
+          '<span class="sdate">' + escapeHtml(intakeFormatTime(r.timestamp)) + '</span>' +
+          '<button type="button" data-act="view">View</button>' +
+        '</div>'
+      ).join("");
+    }
+
+    function intakeRegistryClick(ev) {
+      const btn = ev.target.closest("button[data-act]");
+      if (!btn) return;
+      const item = btn.closest(".calm-saved-item");
+      const idx = parseInt(item.getAttribute("data-idx"), 10);
+      const r = intakeLoad()[idx];
+      if (!r) return;
+      if (btn.getAttribute("data-act") === "view") intakeShowDone(r);
+    }
+
+    // ---- Submit ----
+    async function intakeSubmit(ev) {
+      ev.preventDefault();
+      const idEl = document.getElementById("intake-card-id");
+      const pkEl = document.getElementById("intake-passkey");
+      const pkBox = document.getElementById("intake-passkey-box");
+      idEl.classList.remove("invalid"); pkBox.classList.remove("invalid");
+
+      const cardId = normalizeCardId(idEl.value);
+      idEl.value = cardId;
+      if (!cardId) { idEl.classList.add("invalid"); intakeMsg("Please enter your Card ID, or tap \u201cNo card? Get one\u201d.", "err"); idEl.focus(); return; }
+      if (!isValidCardId(cardId)) { idEl.classList.add("invalid"); intakeMsg("That Card ID doesn\u2019t look right. It should look like RETC-0001.", "err"); idEl.focus(); return; }
+      const passkey = pkEl.value;
+      if (!passkey.trim()) { pkBox.classList.add("invalid"); intakeMsg("Please enter your passkey.", "err"); pkEl.focus(); return; }
+      if (passkey.trim().length < 4) { pkBox.classList.add("invalid"); intakeMsg("Your passkey should be at least 4 characters.", "err"); pkEl.focus(); return; }
+
+      const submitBtn = document.getElementById("intake-submit-btn");
+      submitBtn.disabled = true;
+      try {
+        const fingerprint = await intakeSha256(cardId + "|" + passkey);
+        const rec = {
+          cardId,
+          fingerprint,
+          traceId: "TRC-" + fingerprint.slice(0, 10).toUpperCase(),
+          timestamp: new Date().toISOString()
+        };
+        const recs = intakeLoad();
+        recs.unshift(rec);
+        const saved = intakeSave(recs);
+        pkEl.value = "";
+        pkEl.type = "password";
+        const eye = document.getElementById("intake-eye-btn");
+        eye.textContent = "Show"; eye.setAttribute("aria-pressed", "false");
+        intakeShowDone(rec);
+        renderIntakeRegistry();
+        if (!saved) intakeMsg("");
+        log("<span style='color:#00FF66'>[INTAKE] Registered " + escapeHtml(cardId) + " \u00b7 " + escapeHtml(rec.traceId) + "</span>");
+      } catch (err) {
+        intakeMsg("Something went wrong. Please try again.", "err");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    // ---- Hash routing (#intake opens the Online Intake tab directly) ----
+    const INTAKE_MODS = ["vault", "trace", "pom", "grant", "intake"];
+    function intakeModFromHash() {
+      const h = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim().toLowerCase();
+      if (!h) return null;
+      if (h === "intake" || h === "mod-intake" || h.indexOf("intake") === 0) return "intake";
+      if (INTAKE_MODS.indexOf(h) !== -1) return h;
+      return null;
+    }
+    function intakeApplyHash() {
+      const m = intakeModFromHash();
+      if (m) {
+        switchMod(m, true);
+        const b = document.getElementById("btn-" + m);
+        if (b && b.scrollIntoView) { try { b.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }
+      }
+    }
+
+    function initIntake() {
+      const form = document.getElementById("intake-form");
+      if (!form) return;
+      form.addEventListener("submit", intakeSubmit);
+      document.getElementById("intake-gen-btn").addEventListener("click", intakeGenerateOnlineId);
+      document.getElementById("intake-eye-btn").addEventListener("click", () => {
+        const pk = document.getElementById("intake-passkey");
+        const eye = document.getElementById("intake-eye-btn");
+        const show = pk.type === "password";
+        pk.type = show ? "text" : "password";
+        eye.textContent = show ? "Hide" : "Show";
+        eye.setAttribute("aria-pressed", show ? "true" : "false");
+      });
+      const idEl = document.getElementById("intake-card-id");
+      idEl.addEventListener("input", () => {
+        const up = idEl.value.toUpperCase();
+        if (up !== idEl.value) { const p = idEl.selectionStart; idEl.value = up; try { idEl.setSelectionRange(p, p); } catch (e) {} }
+        idEl.classList.remove("invalid");
+      });
+      idEl.addEventListener("blur", () => { if (idEl.value.trim()) idEl.value = normalizeCardId(idEl.value); });
+      document.getElementById("intake-passkey").addEventListener("input", () => document.getElementById("intake-passkey-box").classList.remove("invalid"));
+      document.getElementById("intake-reg-list").addEventListener("click", intakeRegistryClick);
+      document.getElementById("intake-saved-toggle").addEventListener("click", () => {
+        const list = document.getElementById("intake-reg-list");
+        const t = document.getElementById("intake-saved-toggle");
+        const open = list.hidden;
+        list.hidden = !open;
+        t.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.getElementById("intake-again-btn").addEventListener("click", intakeShowForm);
+      document.getElementById("intake-copy-btn").addEventListener("click", async (ev) => {
+        const b = ev.currentTarget;
+        if (!intakeCurrent) return;
+        const ok = await intakeCopyText(intakeInfoText(intakeCurrent));
+        intakeFlash(b, ok ? "Copied" : "Copy failed", "Copy Info");
+      });
+      document.getElementById("intake-backup-btn").addEventListener("click", () => {
+        if (!intakeCurrent) return;
+        intakeDownloadJson(intakeCurrent);
+      });
+
+      renderIntakeRegistry();
+      window.addEventListener("hashchange", intakeApplyHash);
+      intakeApplyHash();
+    }
+
     window.onload = () => {
       initWebSocket();
+      calmInitialLogs();
       initWallets();
+      initIntake();
     };
   </script>
 </body>
